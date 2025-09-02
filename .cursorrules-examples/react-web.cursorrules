@@ -1,0 +1,38 @@
+# Reglas para Proyecto React/Web
+
+## Componentes React
+- Usa TypeScript en todos los componentes
+- Componentes funcionales con hooks únicamente
+- Un componente por archivo
+- Nombres de archivo en PascalCase: `UserProfile.tsx`
+
+## Estructura de Carpetas
+- /components/ui/ - componentes reutilizables
+- /pages/ - páginas principales
+- /hooks/ - custom hooks
+- /utils/ - funciones utilitarias
+- /types/ - definiciones de tipos TypeScript
+
+## Estilos
+- Usa Tailwind CSS para estilos
+- Componentes styled-components para lógica compleja
+- Mobile-first responsive design
+- Consistencia en spacing: múltiplos de 4px
+
+## Estado
+- Zustand para estado global
+- React Query para estado del servidor
+- useState para estado local simple
+- useReducer para lógica compleja
+
+## Testing
+- Jest + Testing Library para unit tests
+- Cypress para E2E tests
+- Cobertura mínima 80%
+- Tests para cada componente público
+
+## Performance
+- Lazy loading para rutas
+- Memo para componentes pesados
+- useMemo/useCallback cuando sea necesario
+- Bundle analysis en cada deploy

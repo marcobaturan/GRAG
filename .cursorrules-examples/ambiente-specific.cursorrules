@@ -1,0 +1,56 @@
+# Reglas Específicas por Ambiente
+
+## Development Environment
+- Debug logging habilitado siempre
+- Hot reload configurado
+- Mock data para testing rápido
+- Profiling tools disponibles
+- Seed data automático
+
+## Staging Environment
+- Prod-like data pero anonimizada
+- Performance monitoring activo
+- Load testing preparado
+- Error tracking detallado
+- Feature flags testing
+
+## Production Environment
+- Logging mínimo (INFO level)
+- Health checks obligatorios
+- Rollback plan documentado
+- Monitoring y alertas configuradas
+- Backup strategy activa
+
+## Configuration Management
+```python
+# config/settings.py
+from enum import Enum
+
+class Environment(Enum):
+    DEVELOPMENT = "dev"
+    STAGING = "staging"
+    PRODUCTION = "prod"
+
+# Configuración por ambiente
+ENVIRONMENT_CONFIG = {
+    Environment.DEVELOPMENT: {
+        "log_level": "DEBUG",
+        "debug_mode": True,
+        "database_pool_size": 5,
+        "cache_ttl": 60,
+        "rate_limit": None
+    },
+    Environment.PRODUCTION: {
+        "log_level": "INFO", 
+        "debug_mode": False,
+        "database_pool_size": 20,
+        "cache_ttl": 3600,
+        "rate_limit": 1000
+    }
+}
+```
+
+## Feature Flags
+- Desarrollo: Todas las features habilitadas
+- Staging: Features en testing habilitadas
+- Producción: Solo features estables

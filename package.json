@@ -1,0 +1,40 @@
+{
+    "name": "gemini-cursor-bridge",
+    "version": "1.0.0",
+    "description": "Bridge between Gemini CLI and Cursor",
+    "main": "gemini-cursor-bridge.js",
+    "engines": {
+        "vscode": "^1.60.0"
+    },
+    "categories": [
+        "Other"
+    ],
+    "activationEvents": [
+        "*"
+    ],
+    "contributes": {
+        "commands": [
+            {
+                "command": "gemini.askGemini",
+                "title": "Ask Gemini"
+            }
+        ],
+        "keybindings": [
+            {
+                "command": "gemini.askGemini",
+                "key": "ctrl+shift+g",
+                "when": "editorTextFocus"
+            }
+        ],
+        "menus": {
+            "editor/context": [
+                {
+                    "command": "gemini.askGemini",
+                    "group": "gemini",
+                    "when": "editorHasSelection"
+                }
+            ]
+        }
+    }
+}
+

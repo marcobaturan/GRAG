@@ -1,0 +1,31 @@
+# Reglas para Proyecto de Data Science
+
+## Estructura de Datos
+- Usa pandas para manipulación de datos
+- Implementa validación de datos con pydantic
+- Documenta el schema de datos en cada función
+- Usa type hints específicos: pd.DataFrame, np.ndarray
+
+## Notebooks
+- Una función por celda cuando sea posible
+- Títulos descriptivos en markdown
+- Limpia outputs antes de commit
+- Incluye gráficos con títulos y etiquetas
+
+## Visualización
+- Usa seaborn/matplotlib con estilo consistente
+- Paleta de colores: sns.set_palette("husl")
+- Figsize estándar: (12, 8)
+- Siempre incluye plt.tight_layout()
+
+## Machine Learning
+- Separa train/validation/test desde el inicio
+- Documenta hiperparámetros en docstrings
+- Usa sklearn.pipeline para preprocesamiento
+- Registra métricas en cada experimento
+
+## Archivos de Configuración
+- config.yaml para parámetros
+- requirements.txt específico
+- .gitignore para datos y modelos
+- README con instrucciones de reproducción

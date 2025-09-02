@@ -1,0 +1,49 @@
+# Reglas para Proyecto Backend/API
+
+## Arquitectura
+- Clean Architecture: controllers → services → repositories
+- Dependency injection en todos los servicios
+- Interfaces para abstracciones
+- Separar lógica de negocio de framework
+
+## API Design
+- REST conventions estrictas
+- OpenAPI/Swagger documentation
+- Versioning en URLs: /api/v1/
+- Consistent error responses
+- HATEOAS cuando sea apropiado
+
+## Base de Datos
+- Migrations para cambios de schema
+- Índices documentados y justificados
+- Conexiones pooled
+- Transacciones para operaciones complejas
+- Soft deletes por defecto
+
+## Seguridad
+- JWT para autenticación
+- RBAC para autorización
+- Rate limiting implementado
+- Input validation en todos los endpoints
+- CORS configurado correctamente
+
+## Testing
+- Unit tests para services
+- Integration tests para endpoints
+- Database tests con fixtures
+- Mocks para external services
+- Contract testing con Pact
+
+## Performance
+- Caching strategy definida (Redis)
+- Database query optimization
+- Pagination en list endpoints
+- Compression habilitada
+- Monitoring de response times
+
+## Logging & Monitoring
+- Structured logging (JSON)
+- Request ID tracing
+- Error tracking (Sentry)
+- Health check endpoints
+- Metrics para Prometheus

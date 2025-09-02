@@ -1,0 +1,18 @@
+{
+    "cursor.general.enableExtensions": true,
+    "cursor.cpp.enableIntelliSense": true,
+    "cursor.ai.models.custom": [
+        {
+            "name": "Gemini",
+            "provider": "gemini",
+            "apiKey": "${GEMINI_API_KEY}",
+            "model": "gemini-pro",
+            "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-pro:generateContent"
+        }
+    ],
+    "cursor.ai.defaultModel": "Gemini",
+    "terminal.integrated.env.windows": {
+        "GEMINI_CLI": "true"
+    }
+}
+

@@ -1,0 +1,106 @@
+# Automatización de Reglas con Herramientas
+
+## Pre-commit Hooks
+```yaml
+# .pre-commit-config.yaml
+repos:
+  - repo: https://github.com/psf/black
+    rev: 23.1.0
+    hooks:
+      - id: black
+        language_version: python3.11
+        
+  - repo: https://github.com/pycqa/isort
+    rev: 5.12.0
+    hooks:
+      - id: isort
+        
+  - repo: https://github.com/pycqa/flake8
+    rev: 6.0.0
+    hooks:
+      - id: flake8
+        additional_dependencies: [flake8-docstrings]
+        
+  - repo: https://github.com/pre-commit/mirrors-mypy
+    rev: v1.0.1
+    hooks:
+      - id: mypy
+```
+
+## GitHub Actions para Enforcement
+```yaml
+# .github/workflows/code-quality.yml
+name: Code Quality
+on: [push, pull_request]
+
+jobs:
+  quality-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - name: Setup Python
+        uses: actions/setup-python@v3
+        with:
+          python-version: '3.11'
+      - name: Install dependencies
+        run: |
+          pip install black isort flake8 mypy pytest
+      - name: Code formatting check
+        run: black --check .
+      - name: Import sorting check  
+        run: isort --check-only .
+      - name: Linting
+        run: flake8 .
+      - name: Type checking
+        run: mypy .
+      - name: Run tests
+        run: pytest
+```
+
+## Makefile para Comandos Comunes
+```makefile
+.PHONY: format lint test install clean
+
+format:
+	black .
+	isort .
+
+lint:
+	flake8 .
+	mypy .
+
+test:
+	pytest -v
+
+install:
+	pip install -r requirements.txt
+	pre-commit install
+
+clean:
+	find . -type f -name "*.pyc" -delete
+	find . -type d -name "__pycache__" -delete
+```
+
+## VSCode Tasks
+```json
+// .vscode/tasks.json
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Format Code",
+      "type": "shell",
+      "command": "black",
+      "args": ["."],
+      "group": "build"
+    },
+    {
+      "label": "Run Tests",
+      "type": "shell", 
+      "command": "pytest",
+      "args": ["-v"],
+      "group": "test"
+    }
+  ]
+}
+```

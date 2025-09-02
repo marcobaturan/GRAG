@@ -1,0 +1,43 @@
+# Reglas para Proyecto DevOps/Infrastructure
+
+## Terraform
+- Un recurso por archivo cuando sea posible
+- Variables en variables.tf
+- Outputs en outputs.tf
+- Providers version locked
+- State remoto siempre (S3/Azure Storage)
+
+## Docker
+- Multi-stage builds obligatorio
+- .dockerignore presente
+- Usuario no-root en containers
+- Health checks en servicios
+- Labels estándar para metadata
+
+## Kubernetes
+- Namespaces para cada ambiente
+- Resource limits/requests siempre definidos
+- ConfigMaps para configuración
+- Secrets para datos sensibles
+- Readiness/liveness probes
+
+## CI/CD
+- Pipeline as Code (GitHub Actions/GitLab CI)
+- Stages: lint → test → build → deploy
+- Environments: dev → staging → prod
+- Rollback strategy documentada
+- Secrets en vault/key management
+
+## Monitoreo
+- Prometheus metrics expuestas
+- Alertas para servicios críticos
+- Logs estructurados (JSON)
+- Dashboards en Grafana
+- SLI/SLO definidos
+
+## Seguridad
+- Vulnerability scanning en CI
+- Secret scanning habilitado
+- RBAC implementado
+- Network policies definidas
+- Backup strategy documentada

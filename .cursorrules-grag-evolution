@@ -1,0 +1,50 @@
+# GRAG - Evolución de Reglas por Fases
+
+## FASE 1: Mejoras Inmediatas (Esta semana)
+- Agregar logging con python logging module
+- Implementar configuración con config.yaml
+- Crear tests básicos con pytest
+- Agregar docstrings a todas las funciones públicas
+
+## FASE 2: Refactoring (Próximo mes)
+- Separar lógica en módulos independientes
+- Implementar patrón Repository para graph storage
+- Crear interfaces para LLM providers
+- Agregar typing estricto con mypy
+
+## FASE 3: Características Avanzadas (Próximos 3 meses)
+- Implementar streaming responses
+- Agregar vector database (Chroma/Qdrant)
+- Multi-document conversation
+- Export/import de conversaciones
+
+## FASE 4: Production Ready (6 meses)
+- API REST con FastAPI
+- Authentication y authorization
+- Monitoring con Prometheus
+- Deploy con Docker
+
+## Reglas por Fase
+```python
+# Fase 1: Basic logging
+import logging
+
+logger = logging.getLogger(__name__)
+
+def procesar_documento(ruta: str) -> bool:
+    """Procesa un documento y crea su grafo."""
+    logger.info(f"Procesando documento: {ruta}")
+    try:
+        # lógica existente
+        logger.info("Documento procesado exitosamente")
+        return True
+    except Exception as e:
+        logger.error(f"Error procesando documento: {e}")
+        return False
+```
+
+## Implementación Gradual
+1. Una regla nueva por semana
+2. Refactor gradual sin romper funcionalidad
+3. Tests para cada cambio
+4. Documentación actualizada

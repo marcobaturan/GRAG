@@ -1,0 +1,39 @@
+# Reglas de Codificación para GRAG
+
+## Reglas Generales
+- Siempre responde y documenta en español
+- Usa nombres de variables descriptivos en español
+- Implementa manejo robusto de errores
+- Agrega comentarios explicativos para lógica compleja
+
+## Python Específico
+- Usa type hints en todas las funciones
+- Implementa docstrings en formato Google
+- Usa f-strings para formateo de cadenas
+- Implementa logging apropiado
+- Usa list comprehensions cuando sea más legible
+
+## Streamlit Específico
+- Usa session_state para persistir datos
+- Implementa spinners para operaciones lentas
+- Organiza la UI con columnas y pestañas
+- Usa emojis para mejor UX
+- Implementa manejo de errores con st.error()
+
+## Estructura de Código
+- Funciones deben tener máximo 20 líneas
+- Una responsabilidad por función
+- Nombres de archivos en minúsculas con guiones bajos
+- Imports organizados: stdlib, terceros, locales
+
+## Documentación
+- README bilingüe (inglés/español)
+- Comentarios en código en español
+- Docstrings explicativos
+- Ejemplos de uso en documentación
+
+## AI/LLM Específico
+- Manejo de errores de API
+- Timeouts apropiados
+- Validación de respuestas del modelo
+- Fallbacks cuando sea necesario

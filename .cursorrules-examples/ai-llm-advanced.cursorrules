@@ -1,0 +1,63 @@
+# Reglas Avanzadas para Proyecto AI/LLM (GRAG Evolution)
+
+## Arquitectura AI
+- Patrón Strategy para diferentes LLM providers
+- Factory pattern para modelo selection
+- Adapter pattern para API differences
+- Observer pattern para model performance monitoring
+
+## Prompt Engineering
+- Templates de prompts en archivos separados
+- Versioning de prompts con git tags
+- A/B testing framework para prompts
+- Metrics para prompt effectiveness
+- Chain-of-thought prompts documentados
+
+## Vector Databases
+- Embeddings cacheados con TTL
+- Similarity search optimizado
+- Hybrid search (vector + keyword)
+- Embedding model comparison metrics
+- Index optimization strategies
+
+## Graph Processing
+- NetworkX optimizations documentadas
+- Graph algorithms justificados
+- Memory-efficient graph operations
+- Graph visualization para debugging
+- Graph metrics y analysis
+
+## Model Management
+- Model versioning con MLflow
+- A/B testing entre modelos
+- Performance monitoring continuo
+- Fallback strategies por modelo
+- Cost tracking por provider
+
+## Streaming & Real-time
+- Streaming responses para UX
+- WebSocket support para chat
+- Real-time collaboration features
+- Progress indicators para operaciones largas
+- Background job processing
+
+## Data Privacy & Security
+- PII detection y masking
+- Audit logs para AI interactions
+- Data retention policies
+- GDPR compliance measures
+- Secure prompt injection prevention
+
+## Observability
+- LLM call tracing con OpenTelemetry
+- Token usage monitoring
+- Response quality metrics
+- Error categorization y alerting
+- Performance profiling
+
+## Scaling & Performance
+- Async processing para multiple docs
+- Caching strategies multi-layer
+- Load balancing entre providers
+- Resource usage optimization
+- Horizontal scaling preparado

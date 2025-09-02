@@ -1,0 +1,17 @@
+streamlit
+networkx
+pandas
+numpy
+langchain
+langchain-community
+langchain-openai
+langchain-ollama
+ollama
+openai
+pypdf
+python-docx
+openpyxl
+# Dependencias para detección de comunidades
+graspologic>=3.0.0
+python-louvain>=0.16
+scikit-learn>=1.0.0

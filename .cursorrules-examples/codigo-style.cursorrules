@@ -1,0 +1,44 @@
+# Reglas de Estilo de Código - Ejemplos
+
+## Naming Conventions
+- Variables: snake_case (python), camelCase (js)
+- Funciones: verbo_sustantivo → obtener_usuario(), getUserData()
+- Clases: PascalCase → UserManager, DatabaseConnection
+- Constantes: UPPER_CASE → MAX_RETRIES, API_ENDPOINT
+- Archivos: kebab-case → user-service.py, data-processor.js
+
+## Estructura de Funciones
+```python
+def procesar_documento(archivo_path: str, opciones: Dict) -> ResultadoProcesamiento:
+    """
+    Procesa un documento y extrae información relevante.
+    
+    Args:
+        archivo_path: Ruta completa al archivo
+        opciones: Configuración del procesamiento
+        
+    Returns:
+        ResultadoProcesamiento con datos extraídos
+        
+    Raises:
+        ArchivoNoEncontradoError: Si el archivo no existe
+        FormatoInvalidoError: Si el formato no es soportado
+    """
+    # 1. Validación de entrada
+    if not archivo_path or not os.path.exists(archivo_path):
+        raise ArchivoNoEncontradoError(f"Archivo no encontrado: {archivo_path}")
+    
+    # 2. Lógica principal
+    try:
+        resultado = _extraer_contenido(archivo_path, opciones)
+        return _formatear_resultado(resultado)
+    except Exception as e:
+        logger.error(f"Error procesando {archivo_path}: {e}")
+        raise
+```
+
+## Comentarios Efectivos
+- TODO: con ticket ID → # TODO: GRAG-123 - Implementar cache
+- FIXME: con descripción → # FIXME: Memory leak en large files
+- NOTE: para explicar decisiones → # NOTE: Usamos asyncio por performance
+- WARNING: para code smells → # WARNING: Esta función es muy larga
